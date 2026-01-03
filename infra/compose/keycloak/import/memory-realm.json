@@ -1,0 +1,51 @@
+{
+  "realm": "memory",
+  "enabled": true,
+
+  "roles": {
+    "realm": [
+      { "name": "USER" },
+      { "name": "ADMIN" }
+    ]
+  },
+
+  "users": [
+    {
+      "username": "test1",
+      "enabled": true,
+      "email": "test1@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "User",
+      "requiredActions": [],
+      "credentials": [
+        { "type": "password", "value": "test1", "temporary": false }
+      ],
+      "realmRoles": ["USER"]
+    }
+  ],
+
+  "clients": [
+    {
+      "clientId": "memory-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ]
+    },
+    {
+      "clientId": "memory-dev-cli",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "dev-cli-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ]
+}
